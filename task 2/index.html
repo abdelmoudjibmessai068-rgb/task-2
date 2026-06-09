@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AES Encryption Vault</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- CryptoJS via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <h1>AES Vault</h1>
+            <p>Secure Encryption & Decryption</p>
+        </header>
+
+        <main>
+            <div class="grid-layout">
+                <!-- Left Panel: Input & Output -->
+                <div class="panel">
+                    <div class="form-group">
+                        <label for="inputText">Input Text</label>
+                        <textarea id="inputText" placeholder="Enter plaintext to encrypt, or ciphertext to decrypt..."></textarea>
+                    </div>
+                    <div class="file-actions">
+                        <label for="fileInput" class="btn secondary-btn">Load from .txt</label>
+                        <input type="file" id="fileInput" accept=".txt" style="display: none;">
+                    </div>
+                </div>
+
+                <!-- Right Panel: Settings -->
+                <div class="panel settings-panel">
+                    <div class="form-group">
+                        <label for="secretKey">Secret Key</label>
+                        <input type="password" id="secretKey" placeholder="Enter your secret key">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>Operation</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="operation" value="encrypt" checked> Encrypt</label>
+                                <label><input type="radio" name="operation" value="decrypt"> Decrypt</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group half">
+                            <label>Mode</label>
+                            <select id="cipherMode">
+                                <option value="CBC">CBC (Recommended)</option>
+                                <option value="CFB">CFB</option>
+                                <option value="ECB">ECB (Not secure)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Key Length (Bits)</label>
+                        <div class="segmented-control">
+                            <input type="radio" name="keyLength" id="kl128" value="128">
+                            <label for="kl128">128</label>
+                            
+                            <input type="radio" name="keyLength" id="kl192" value="192">
+                            <label for="kl192">192</label>
+                            
+                            <input type="radio" name="keyLength" id="kl256" value="256" checked>
+                            <label for="kl256">256</label>
+                        </div>
+                    </div>
+
+                    <button id="actionBtn" class="btn primary-btn">Execute</button>
+                </div>
+            </div>
+
+            <!-- Output Panel -->
+            <div class="panel output-panel">
+                <div class="form-group">
+                    <label for="outputText">Output Result</label>
+                    <textarea id="outputText" readonly placeholder="Result will appear here..."></textarea>
+                </div>
+                <div class="action-bar">
+                    <button id="saveBtn" class="btn success-btn">Save to .txt</button>
+                    <button id="copyBtn" class="btn secondary-btn">Copy to Clipboard</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
